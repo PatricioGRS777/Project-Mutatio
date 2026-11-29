@@ -3,6 +3,7 @@
 
 #include "PMGuardCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "AIController.h"
 
 APMGuardCharacter::APMGuardCharacter()
@@ -19,6 +20,18 @@ APMGuardCharacter::APMGuardCharacter()
     AIControllerClass = GuardAICAsset.Class;
 
     AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
+
+
+    static ConstructorHelpers::FObjectFinder<USkeletalMesh>
+        SkeletalMeshAsset(TEXT("/Game/Meshes/Skeletal_Meshes/Characters/Humans/Guard/SKM_Guard"));
+
+    if (!SkeletalMeshAsset.Succeeded())
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMGuardCharacter::APMGuardCharacter() SkeletalMeshAsset is null."));
+        return;
+    }
+
+    GetMesh()->SetSkeletalMesh(SkeletalMeshAsset.Object);
 
     static ConstructorHelpers::FClassFinder<UAnimInstance>
         GuardABPClass(TEXT("/Game/Animations/Animation_Blueprints/Characters/Humans/Guards/ABP_Guard"));
