@@ -26,7 +26,7 @@ APMBaseCharacter::APMBaseCharacter()
 	GetCapsuleComponent()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECollisionResponse::ECR_Ignore);
 	GetCapsuleComponent()->SetCapsuleSize(42.0f, 96.0f);
 
-    GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -96.0f));
+    GetMesh()->SetRelativeLocation(FVector(0.0f, 0.0f, -90.0f));
 	GetMesh()->SetRelativeRotation(FRotator(0.0f, -90.0f, 0.0f));
 
 
