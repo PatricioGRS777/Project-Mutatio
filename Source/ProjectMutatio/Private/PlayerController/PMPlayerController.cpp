@@ -3,6 +3,7 @@
 
 #include "PMPlayerController.h"
 #include "Characters/Humans/PlayerCharacter/PMPlayerCharacter.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "Components/PMSoulVacuumComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -74,6 +75,10 @@ void APMPlayerController::SetupInputComponent()
     InputComponent->BindAxis("MoveRight", this, &APMPlayerController::MoveRight);
 
     // Bind Actions
+    // Sneak
+    InputComponent->BindAction("Sneak", IE_Pressed, this, &APMPlayerController::SneakPressed);
+    InputComponent->BindAction("Sneak", IE_Released, this, &APMPlayerController::SneakReleased);
+
     // Aim and vacuum bind actions
     InputComponent->BindAction("Aim", IE_Pressed, this, &APMPlayerController::Aim);
     InputComponent->BindAction("StopAim", IE_Released, this, &APMPlayerController::StopAim);
@@ -149,6 +154,40 @@ void APMPlayerController::MoveRight(float Value)
     const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
 
     PlayerCharacter->MoveRight(RightDirection, Value);
+}
+
+void APMPlayerController::SneakPressed()
+{
+    if (!PlayerCharacter)
+    {
+        return;
+    }
+
+    if (!PlayerCharacter->GetCharacterMovement())
+    {
+        return;
+    }
+
+    bSneak = true;
+
+    PlayerCharacter->GetCharacterMovement()->MaxWalkSpeed = 150.0f;
+}
+
+void APMPlayerController::SneakReleased()
+{
+    if (!PlayerCharacter)
+    {
+        return;
+    }
+
+    if (!PlayerCharacter->GetCharacterMovement())
+    {
+        return;
+    }
+
+    bSneak = false;
+
+    PlayerCharacter->GetCharacterMovement()->MaxWalkSpeed = 350.0f;
 }
 
 void APMPlayerController::UpdateAimRotation(float DeltaTime)

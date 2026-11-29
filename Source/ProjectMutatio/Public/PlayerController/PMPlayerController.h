@@ -36,6 +36,9 @@ public:
 	void MoveForward(float Value);
 	void MoveRight(float Value);
 
+	void SneakPressed();
+	void SneakReleased();
+
 	// Aim and vacuum functions for the player character
 	void Aim();
 	void StopAim();
@@ -63,6 +66,9 @@ public:
 	// The player character controlled by this PlayerController
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player Character")
 	class UPMSoulVacuumComponent* SoulVacuumComp;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character States")
+	bool bSneak;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character States")
 	bool bIsAiming = false;
