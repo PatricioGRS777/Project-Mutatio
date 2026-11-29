@@ -34,7 +34,7 @@ APMGuardCharacter::APMGuardCharacter()
     GetMesh()->SetSkeletalMesh(SkeletalMeshAsset.Object);
 
     static ConstructorHelpers::FClassFinder<UAnimInstance>
-        GuardABPClass(TEXT("/Game/Animations/Animation_Blueprints/Characters/Humans/Guards/ABP_Guard"));
+        GuardABPClass(TEXT("/Game/Animations/Animation_Blueprints/Characters/Humans/Guard/ABP_Guard"));
 
     if (!GuardABPClass.Succeeded())
     {

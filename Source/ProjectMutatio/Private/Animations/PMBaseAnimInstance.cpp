@@ -4,6 +4,9 @@
 #include "PMBaseAnimInstance.h"
 #include "GameFramework/Character.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "PlayerController/PMPlayerController.h"
+#include "Kismet/GameplayStatics.h"
+
 
 UPMBaseAnimInstance::UPMBaseAnimInstance(const FObjectInitializer& ObjectInitializer)
 {
@@ -39,6 +42,14 @@ void UPMBaseAnimInstance::InitializeVariables()
     if (!OwnerCharacter)
     {
         UE_LOG(LogTemp, Error, TEXT("UPMBaseAnimInstance::InitializeVariables() OwnerCharacter is null."))
+        return;
+    }
+
+    PlayerController = Cast<APMPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+
+    if (!PlayerController)
+    {
+        UE_LOG(LogTemp, Error, TEXT("UPMBaseAnimInstance::InitializeVariables() PlayerController is null."));
         return;
     }
 }
@@ -109,4 +120,15 @@ bool UPMBaseAnimInstance::IsFalling()
     }
 
     return true;
+}
+
+bool UPMBaseAnimInstance::IsAiming()
+{
+    if (!PlayerController)
+    {
+        UE_LOG(LogTemp, Error, TEXT("UPMBaseAnimInstance::IsVacuuming() PlayerController is null."));
+        return false;
+    }
+
+    return PlayerController->bIsAiming;
 }

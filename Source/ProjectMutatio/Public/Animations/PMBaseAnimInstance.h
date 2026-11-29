@@ -28,11 +28,14 @@ public:
 
 	virtual void UpdateAnimationProperties();
 
-	UFUNCTION(BlueprintPure, Category = "Animation States")
+	UFUNCTION(BlueprintPure, meta = (BlueprintThreadSafe), Category = "Animation States")
 	virtual bool IsMoving();
 
-	UFUNCTION(BlueprintPure, Category = "Animation States")
+	UFUNCTION(BlueprintPure, meta = (BlueprintThreadSafe), Category = "Animation States")
 	virtual bool IsFalling();
+
+	UFUNCTION(BlueprintPure, meta = (BlueprintThreadSafe), Category = "Animation States")
+	virtual bool IsAiming();
 
 public:
 
@@ -41,6 +44,9 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character")
 	class ACharacter* OwnerCharacter;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player Controller")
+	class APMPlayerController* PlayerController;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Animation States")
 	float CharacterSpeed;
