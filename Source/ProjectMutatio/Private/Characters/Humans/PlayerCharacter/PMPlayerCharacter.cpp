@@ -63,7 +63,7 @@ APMPlayerCharacter::APMPlayerCharacter()
 
     // This establishes the Animation Blueprint for this character
     static ConstructorHelpers::FClassFinder<UAnimInstance>
-        AnimBPClass(TEXT("/Game/Animations/Animation_Blueprints/Characters/Humans/Prototype_Character/ABP_PrototypeCharacter"));
+        AnimBPClass(TEXT("/Game/Animations/Animation_Blueprints/Characters/Humans/Player_Character/ABP_PlayerCharacter"));
 
     if (!AnimBPClass.Succeeded())
     {
