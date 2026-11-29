@@ -4,6 +4,7 @@
 #include "PMPlayerCharacter.h"
 #include "PlayerController/PMPlayerController.h"
 #include "Components/PMSoulVacuumComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Perception/AISenseConfig_Hearing.h"
 #include "Animation/AnimInstance.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -48,6 +49,17 @@ APMPlayerCharacter::APMPlayerCharacter()
     VacuumWidgetComp->SetWidgetSpace(EWidgetSpace::Screen);
 
     VacuumWidgetComp->SetVisibility(false);
+
+    static ConstructorHelpers::FObjectFinder<USkeletalMesh>
+        SkeletalMeshAsset(TEXT("/Game/Meshes/Skeletal_Meshes/Characters/Humans/Main_Character/SKM_MainCharacter"));
+
+    if (!SkeletalMeshAsset.Succeeded())
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMPlayerCharacter::APMPlayerCharacter() SkeletalMeshAsset is null."));
+        return;
+    }
+
+    GetMesh()->SetSkeletalMesh(SkeletalMeshAsset.Object);
 
     // This establishes the Animation Blueprint for this character
     static ConstructorHelpers::FClassFinder<UAnimInstance>

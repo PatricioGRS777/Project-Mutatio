@@ -19,6 +19,17 @@ APMShapeShiftingCharacter::APMShapeShiftingCharacter()
 
     AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 
+    static ConstructorHelpers::FObjectFinder<USkeletalMesh>
+        SkeletalMeshAsset(TEXT("/Game/Meshes/Skeletal_Meshes/Characters/Monsters/Shape_Shifting/SKM_ShapeShifting"));
+
+    if (!SkeletalMeshAsset.Succeeded())
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMShapeShiftingCharacter::APMShapeShiftingCharacter() SkeletalMeshAsset is null."));
+        return;
+    }
+
+    GetMesh()->SetSkeletalMesh(SkeletalMeshAsset.Object);
+
     static ConstructorHelpers::FClassFinder<UAnimInstance>
         ShapeShiftingBPClass(TEXT("/Game/Animations/Animation_Blueprints/Characters/Monsters/Shape_Shifting/ABP_ShapeShifting"));
 
