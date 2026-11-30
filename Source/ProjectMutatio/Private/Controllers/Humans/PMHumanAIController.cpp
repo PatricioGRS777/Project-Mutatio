@@ -9,6 +9,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/GameModeBase.h"
 #include "Core/PMGameMode.h"
+#include "GameFramework/CharacterMovementComponent.h"
 
 APMHumanAIController::APMHumanAIController()
 {
@@ -223,6 +224,22 @@ void APMHumanAIController::Offensive()
     Super::Offensive();
 
     SetState(EAIState::EAI_Offensive);
+
+    if (!PlayerCharacter)
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMHumanAIController::Offensive() PlayerCharacter is null."));
+        return;
+    }
+
+    if (!PlayerCharacter->GetCharacterMovement())
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMHumanAIController::Offensive() CharacterMovementComponent is null."));
+        return;
+    }
+
+    StopMovement();
+
+    PlayerCharacter->GetCharacterMovement()->SetMovementMode(EMovementMode::MOVE_None);
 
     UE_LOG(LogTemp, Warning, TEXT("APMHumanAIController::Attack() In an offensive position."));
 

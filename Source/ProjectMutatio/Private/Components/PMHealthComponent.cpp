@@ -1,4 +1,6 @@
 #include "Components/PMHealthComponent.h"
+#include "GameFramework/GameModeBase.h"
+#include "Kismet/GameplayStatics.h"
 
 UPMHealthComponent::UPMHealthComponent()
 {
@@ -27,4 +29,5 @@ void UPMHealthComponent::ReduceLife(float DamageAmount)
     CurrentHealth = FMath::Clamp(CurrentHealth - DamageAmount, 0.0f, MaxHealth);
 
     UE_LOG(LogTemp, Warning, TEXT("UPMHealthComponent::ReduceLife() Health: %f"), CurrentHealth);
+
 }

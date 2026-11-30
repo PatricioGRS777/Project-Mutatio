@@ -46,10 +46,10 @@ void UPMHealthWidget::InitializeVariables()
     }
 
     BackgroundTexture = LoadObject<UTexture2D>
-        (nullptr, TEXT("/Game/Textures/Textures/UI/Gameplay/T_HealthBarEmpty.T_HealthBarEmpty"));
+        (nullptr, TEXT("/Game/Textures/Textures/UI/Gameplay/HUD/T_HealthBarEmpty"));
 
     FullTexture = LoadObject<UTexture2D>
-        (nullptr, TEXT("/Game/Textures/Textures/UI/Gameplay/T_HealthBarFull.T_HealthBarFull"));
+        (nullptr, TEXT("/Game/Textures/Textures/UI/Gameplay/HUD/T_HealthBarFull"));
 
     if (!BackgroundTexture || !FullTexture)
     {

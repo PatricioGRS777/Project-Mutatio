@@ -6,6 +6,7 @@
 #include "Characters/Monsters/ShapeShifting/PMShapeShiftingCharacter.h"
 #include "Kismet/GameplayStatics.h"
 #include "EngineUtils.h"
+#include "UI/Gameplay/PMGameOverWidget.h"
 
 APMGameMode::APMGameMode()
 {
@@ -14,6 +15,7 @@ APMGameMode::APMGameMode()
     InitializeGame();
 
 }
+
 
 void APMGameMode::InitializeGame()
 {
@@ -27,6 +29,18 @@ void APMGameMode::InitializeGame()
     // Integrate the PlayerControlle into the GameMode, allowing the player to control the character
     PlayerControllerClass = APMPlayerController::StaticClass();
     DefaultPawnClass = PlayerCharacterBPClass.Class;
+
+}
+
+void APMGameMode::InitializeVariables()
+{
+    // PC = Cast<APMPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+
+    // if (!PC)
+    // {
+    //     UE_LOG(LogTemp, Error, TEXT("APMGameMode::InitializeVariables() PlayerController is null"));
+    //     return;
+    // }
 }
 
 void APMGameMode::BeginPlay()
@@ -54,6 +68,14 @@ void APMGameMode::GameOver()
 {
     UE_LOG(LogTemp, Error, TEXT("APMGameMode::GameOver() Game Over."));
 
+    APMPlayerController* PC = Cast<APMPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+
+    if (!PC)
+    {
+        return;
+    }
+
+    PC->GameOver();
 }
 
 

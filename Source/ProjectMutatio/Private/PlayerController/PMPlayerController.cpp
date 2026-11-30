@@ -36,6 +36,17 @@ APMPlayerController::APMPlayerController()
     }
 
     HUDWidgetClass = HUDWidgetAsset.Class;
+
+    static ConstructorHelpers::FClassFinder<UUserWidget>
+        GameOverWidgetAsset(TEXT("/Game/UI/Gameplay/WBP_GameOver"));
+
+    if (!GameOverWidgetAsset.Succeeded())
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMPlayerController::APMPlayerController() GameOverWidgetAsset is null."));
+        return;
+    }
+
+    GameOverWidgetClass = GameOverWidgetAsset.Class;
 }
 
 void APMPlayerController::BeginPlay()
@@ -118,6 +129,29 @@ void APMPlayerController::InitializeVariables()
         UE_LOG(LogTemp, Error, TEXT("APMPlayerController::InitializeVariables() SoulVacuumComp is null."));
         return;
     }
+}
+
+void APMPlayerController::GameOver()
+{
+    if (!GameOverWidgetClass)
+    {
+        return;
+    }
+
+    UUserWidget* GameOverWidget = CreateWidget<UUserWidget>(this, GameOverWidgetClass);
+
+    if (!GameOverWidget)
+    {
+        return;
+    }
+
+    FInputModeUIOnly InputMode;
+
+    bShowMouseCursor = true;
+
+    SetInputMode(InputMode);
+
+    GameOverWidget->AddToViewport(100);
 }
 
 void APMPlayerController::MoveForward(float Value)
