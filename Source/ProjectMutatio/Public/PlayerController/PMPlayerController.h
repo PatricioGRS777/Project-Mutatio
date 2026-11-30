@@ -32,6 +32,8 @@ public:
 
 	void UIManagement(APawn* PossessedPawn);
 
+	void GameOver();
+
 	// Movement functions for the player character
 	void MoveForward(float Value);
 	void MoveRight(float Value);
@@ -84,4 +86,7 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
 	TSubclassOf<class UPMHUDWidget> HUDWidgetClass;	
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<UUserWidget> GameOverWidgetClass;
 };

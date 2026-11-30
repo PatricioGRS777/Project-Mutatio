@@ -23,6 +23,8 @@ public:
 	
 	void InitializeGame();
 
+	void InitializeVariables();
+
 	virtual void BeginPlay();
 
 	void MonsterToCapture();
