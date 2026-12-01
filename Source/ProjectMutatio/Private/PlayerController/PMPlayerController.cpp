@@ -427,7 +427,7 @@ void APMPlayerController::UIManagement(APawn* PossessedPawn)
     {
         OpenUserInterface(EUInterfaceType::EUIT_Menu, MenuWidgetClass);
     }
-    else if (CurrentLevel == TEXT("L_DebugRoom"))
+    else if (CurrentLevel == TEXT("L_Museum"))
     {
         // if (!HUDWidgetClass)
         // {
