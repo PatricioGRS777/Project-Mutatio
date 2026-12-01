@@ -9,6 +9,16 @@ class PROJECTMUTATIO_API UPMInteractionComponent : public UActorComponent
     GENERATED_BODY()
 
 public:
+
     UPMInteractionComponent();
+
+    bool IsFacingRight(AActor* Interactor, AActor* TargetActor) const;
+
+    UFUNCTION(BlueprintCallable)
     void Interact();
+
+public:
+
+    UPROPERTY()
+    class APMDoorActor* DoorActor;
 };

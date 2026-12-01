@@ -4,12 +4,38 @@
 
 APMInteractionActor::APMInteractionActor()
 {
-    PrimaryActorTick.bCanEverTick = false;
+    PrimaryActorTick.bCanEverTick = true;
 
-    // setup root and attachment
-    SceneComp = CreateDefaultSubobject<USceneComponent>(TEXT("SceneComp"));
-    SetRootComponent(SceneComp);
+    SceneComp = CreateDefaultSubobject<USceneComponent>(TEXT("Scene Component"));
+    StaticMeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Static Mesh Component"));
 
-    StaticMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StaticMesh"));
-    StaticMesh->SetupAttachment(SceneComp);
+    RootComponent = SceneComp;
+
+    StaticMeshComp->SetupAttachment(SceneComp);
+
+    StaticMeshComp->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+    StaticMeshComp->SetCollisionResponseToAllChannels(ECollisionResponse::ECR_Block);
+    StaticMeshComp->SetCollisionResponseToChannel(ECollisionChannel::ECC_Camera, ECR_Ignore);
+}
+
+void APMInteractionActor::BeginPlay()
+{
+    Super::BeginPlay();
+
+}
+
+void APMInteractionActor::Tick(float DeltaTime)
+{
+    Super::Tick(DeltaTime);
+
+}
+
+void APMInteractionActor::InitializeVariables()
+{
+    
+}
+
+void APMInteractionActor::Interact(AActor* Interactor)
+{
+
 }

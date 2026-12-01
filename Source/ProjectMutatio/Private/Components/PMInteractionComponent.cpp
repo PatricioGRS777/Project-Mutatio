@@ -1,31 +1,75 @@
 #include "Components/PMInteractionComponent.h"
 #include "PMInteractionInterface.h"
+#include "Actors/PMDoorActor.h"
 
-UPMInteractionComponent::UPMInteractionComponent(){
-    PrimaryComponentTick.bCanEverTick = false; //disables per tick action to save performance
+UPMInteractionComponent::UPMInteractionComponent()
+{
+    PrimaryComponentTick.bCanEverTick = false;
 }
 
-void UPMInteractionComponent::Interact(){
-    // find the target
-    AActor* Owner = GetOwner();
-    if (!Owner) {
+bool UPMInteractionComponent::IsFacingRight(AActor* Interactor, AActor* TargetActor) const
+{
+    if (!Interactor || !TargetActor)
+    {
+        return false;
+    }
+
+    FVector TargetForward = TargetActor->GetActorForwardVector();
+    FVector DirectionToMe = (
+    Interactor->GetActorLocation() -
+    TargetActor->GetActorLocation()
+).GetSafeNormal();
+
+    float DotProduct = FVector::DotProduct(TargetForward, DirectionToMe);
+
+    return DotProduct > 0.0f;
+}
+
+void UPMInteractionComponent::Interact()
+{
+    AActor* OwningActor = GetOwner();
+
+    if (!OwningActor)
+    {
         return;
     }
 
-    FVector Start = Owner->GetActorLocation();
-    FVector End = Start + Owner->GetActorForwardVector() * 250.0f;
+    FVector StartLocation = OwningActor->GetActorLocation();
+
+    FVector EndLocation = StartLocation + (OwningActor->GetActorForwardVector() * 200.0f);
+
+    FHitResult HitResult;
 
     FCollisionQueryParams QueryParams;
-    QueryParams.AddIgnoredActor(Owner);
 
-    FHitResult Hit;
-    bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, QueryParams);
-    if (!bHit) {
-        return;
+    QueryParams.AddIgnoredActor(OwningActor);
+
+    const bool bHit = GetWorld()->LineTraceSingleByChannel(
+        HitResult,
+        StartLocation,
+        EndLocation,
+        ECC_Visibility,
+        QueryParams
+    );
+
+    if (bHit)
+    {
+        AActor* HitActor = HitResult.GetActor();
+
+        if (HitActor && HitActor->GetClass()->ImplementsInterface(UPMInteractionInterface::StaticClass()))
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Interact function called"));
+
+            DoorActor = Cast<APMDoorActor>(HitActor);
+
+            if (DoorActor)
+            {
+                DoorActor->bIsFacingRight = IsFacingRight(OwningActor, DoorActor);
+            }
+
+            IPMInteractionInterface::Execute_Interact(HitActor, OwningActor);
+        }
     }
 
-    IPMInteractionInterface* Target = Cast<IPMInteractionInterface>(Hit.GetActor());
-    if (Target) {
-        Target->Interact();
-    }
+
 }
