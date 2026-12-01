@@ -11,6 +11,8 @@
 #include "UI/Menu/PMMainMenuWidget.h"
 #include "UI/Gameplay/PMHUDWidget.h"
 #include "UI/Gameplay/PMGameOverWidget.h"
+#include "Core/PMGameInstance.h"
+#include "Systems/PMAudioSubsystem.h"
 
 APMPlayerController::APMPlayerController()
 {
@@ -56,6 +58,18 @@ void APMPlayerController::BeginPlay()
 
     InitializeVariables();
 
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->PlayMusic(AudioSubsystem->MainThemeSound, 1.0f);
+            }
+        }
+    }
 }
 
 void APMPlayerController::OnPossess(APawn* InPawn)
@@ -375,6 +389,19 @@ void APMPlayerController::VacuumOn()
     }
 
     bVacuuming = true;
+
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->PlaySFX(AudioSubsystem->VacuumSound, 1.0f);
+            }
+        }
+    }
 }
 
 void APMPlayerController::VacuumOff()
@@ -382,6 +409,19 @@ void APMPlayerController::VacuumOff()
     UE_LOG(LogTemp, Warning, TEXT("APMPlayerController::VacuumOff() Vacuum: Off."));
     
     bVacuuming = false;
+
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->StopSFX(AudioSubsystem->VacuumSound);
+            }
+        }
+    }
 }
 
 void APMPlayerController::Interact(){

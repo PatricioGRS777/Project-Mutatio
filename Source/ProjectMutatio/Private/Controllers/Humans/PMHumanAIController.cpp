@@ -10,6 +10,8 @@
 #include "GameFramework/GameModeBase.h"
 #include "Core/PMGameMode.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Core/PMGameInstance.h"
+#include "Systems/PMAudioSubsystem.h"
 
 APMHumanAIController::APMHumanAIController()
 {
@@ -181,6 +183,19 @@ void APMHumanAIController::Patrol()
 
     SetState(EAIState::EAI_Patrol);
 
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->PlayMusic(AudioSubsystem->MainThemeSound, 1.0f);
+            }
+        }
+    }
+
     UE_LOG(LogTemp, Warning, TEXT("APMHumanAIController::Patrol() Moving the character to the patrol point: %i"), CurrentPatrolIndex);
 
     MoveToLocation(CurrentActor->GetActorLocation(), 25.0f);
@@ -209,6 +224,19 @@ void APMHumanAIController::Chase()
     }
 
     SetState(EAIState::EAI_Chase);
+
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->PlayMusic(AudioSubsystem->SpottedThemeSound, 1.0f);
+            }
+        }
+    }
 
     UE_LOG(LogTemp, Warning, TEXT("APMHumanAIController::Chase() Chasing the player."));
 
