@@ -1,6 +1,8 @@
 #include "Actors/PMDoorActor.h"
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Core/PMGameInstance.h"
+#include "Systems/PMAudioSubsystem.h"
 
 APMDoorActor::APMDoorActor()
 {
@@ -169,12 +171,36 @@ void APMDoorActor::OpenDoor()
 {
     DoorState = EDoorStates::EDS_Opening;
     
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
 
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->PlaySFX(AudioSubsystem->OpeningDoorSound, 1.0f);
+            }
+        }
+    }
 }
 
 void APMDoorActor::CloseDoor()
 {
     DoorState = EDoorStates::EDS_Closing;
+
+    if (GetWorld())
+    {
+        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        {
+            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+            if (AudioSubsystem)
+            {
+                AudioSubsystem->PlaySFX(AudioSubsystem->ClosingDoorSound, 1.0f);
+            }
+        }
+    }
 }
 
 void APMDoorActor::ToggleDoor()
