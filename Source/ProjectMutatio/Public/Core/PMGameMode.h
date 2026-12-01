@@ -44,5 +44,8 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Rules")
 	int32 CapturedMonstersCount = 0;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	TSubclassOf<class UPMGameOverWidget> GameOverWidgetClass;
 	
 };

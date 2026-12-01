@@ -4,6 +4,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
+#include "Data/PMUserInterfaceTypes.h"
 #include "PMPlayerController.generated.h"
 
 /**
@@ -29,6 +30,10 @@ public:
 	virtual void SetupInputComponent() override;
 
 	void InitializeVariables();
+
+	void OpenUserInterface(EUInterfaceType InterfaceType, TSubclassOf<UUserWidget> WidgetClass);
+
+	void CloseAllInterfaces();
 
 	void UIManagement(APawn* PossessedPawn);
 
@@ -82,6 +87,24 @@ public:
 	bool bApplyPulse = false;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	TMap<EUInterfaceType, UUserWidget*> InterfaceWidgets;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	EUInterfaceType ActiveInterfaceType = EUInterfaceType::EUIT_None;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	bool bIsInUI = false;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	class UPMMainMenuWidget* MenuWidget;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	class UPMHUDWidget* HUDWidget;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	class UPMGameOverWidget* GameOverWidget;
+ 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
 	TSubclassOf<class UPMMainMenuWidget> MenuWidgetClass;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
@@ -89,4 +112,6 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
 	TSubclassOf<UUserWidget> GameOverWidgetClass;
+
+
 };
