@@ -16,7 +16,7 @@ void UPMMainMenuWidget::NativeConstruct()
     if (!MenuCanvasPanel || !TitleSizeBox || !MenuVerticalBox ||
         !NewGameButton || !HowToPlayButton || !CreditsButton ||
         !NewGameText || !HowToPlayText || !CreditsText ||
-        !ToFullscreenText || !TitleLogoImage || !ToFullScreenImage ||
+        !ToFullscreenText || !TitleText || !ToFullScreenImage ||
         !NewGameText || !HowToPlayText || !CreditsText)
     {
         UE_LOG(LogTemp, Error, TEXT("UPMMainMenuWidget::NativeConstruct() The components are not valid. Make sure to add the components inside the widget."));
@@ -27,6 +27,7 @@ void UPMMainMenuWidget::NativeConstruct()
     HowToPlayButton->OnClicked.AddDynamic(this, &UPMMainMenuWidget::OnHowToPlayPressed);
     CreditsButton->OnClicked.AddDynamic(this, &UPMMainMenuWidget::OnCreditsPressed);
 
+    TitleText->SetText(FText::FromString(TEXT("Project T.N.K")))
     NewGameText->SetText(FText::FromString(TEXT("New Game")));
     HowToPlayText->SetText(FText::FromString(TEXT("How to Play")));
     CreditsText->SetText(FText::FromString(TEXT("Credits")));
@@ -37,7 +38,7 @@ void UPMMainMenuWidget::OnNewGamePressed()
 {
     UE_LOG(LogTemp, Warning, TEXT("UPMMainMenuWidget::OnNewGamePressed() New Game."));
 
-    UGameplayStatics::OpenLevel(GetWorld(), FName("L_DebugRoom"));
+    UGameplayStatics::OpenLevel(GetWorld(), FName("L_Museum"));
 }
 
 void UPMMainMenuWidget::OnHowToPlayPressed()
