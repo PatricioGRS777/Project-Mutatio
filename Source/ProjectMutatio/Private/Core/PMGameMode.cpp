@@ -7,6 +7,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "EngineUtils.h"
 #include "UI/Gameplay/PMGameOverWidget.h"
+#include "Data/PMUserInterfaceTypes.h"
+#include "UI/Gameplay/PMGameOverWidget.h"
 
 APMGameMode::APMGameMode()
 {
@@ -14,6 +16,7 @@ APMGameMode::APMGameMode()
 
     InitializeGame();
 
+    InitializeVariables();
 }
 
 
@@ -34,13 +37,16 @@ void APMGameMode::InitializeGame()
 
 void APMGameMode::InitializeVariables()
 {
-    // PC = Cast<APMPlayerController>(UGameplayStatics::GetPlayerController(GetWorld(), 0));
+    static ConstructorHelpers::FClassFinder<UUserWidget>
+        GameModeWidgetAsset(TEXT("/Game/UI/Gameplay/WBP_GameOver"));
 
-    // if (!PC)
-    // {
-    //     UE_LOG(LogTemp, Error, TEXT("APMGameMode::InitializeVariables() PlayerController is null"));
-    //     return;
-    // }
+    if (!GameModeWidgetAsset.Succeeded())
+    {
+        UE_LOG(LogTemp, Error, TEXT("APMGameMode::InitializeVariables() GameModeWidgetClass is null."));
+        return;
+    }
+
+    GameOverWidgetClass = GameModeWidgetAsset.Class;
 }
 
 void APMGameMode::BeginPlay()
@@ -75,7 +81,7 @@ void APMGameMode::GameOver()
         return;
     }
 
-    PC->GameOver();
+    PC->OpenUserInterface(EUInterfaceType::EUIT_GameOver, GameOverWidgetClass);
 }
 
 
@@ -83,20 +89,27 @@ void APMGameMode::RestartLevel()
 {    
     if (!GetWorld())
     {
-        UE_LOG(LogTemp, Error, TEXT("APMGameMode::RestartLevel() UWorld is not valid."));
+        UE_LOG(LogTemp, Error, TEXT("APMGameMode::RestartLevel() UWorld is null."));
         return;
     }
 
-    ULevel* CurrentLevel = GetLevel();
+    FString CurrentLevelName = UGameplayStatics::GetCurrentLevelName(
+        GetWorld(), 
+        true
+    );
 
-    if (!CurrentLevel)
+    if (CurrentLevelName.IsEmpty())
     {
+        UE_LOG(LogTemp, Error, TEXT("APMGameMode::RestartLevel() Level name is empty."));
         return;
     }
 
-    FName LevelName = CurrentLevel->GetFName();
+    UGameplayStatics::OpenLevel(
+        GetWorld(),
+        FName(*CurrentLevelName)
+    );
 
-    UGameplayStatics::OpenLevel(GetWorld(), LevelName);
+
 }
 
 void APMGameMode::Victory()

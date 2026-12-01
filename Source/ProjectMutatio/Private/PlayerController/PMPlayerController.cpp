@@ -10,6 +10,7 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "UI/Menu/PMMainMenuWidget.h"
 #include "UI/Gameplay/PMHUDWidget.h"
+#include "UI/Gameplay/PMGameOverWidget.h"
 
 APMPlayerController::APMPlayerController()
 {
@@ -131,27 +132,86 @@ void APMPlayerController::InitializeVariables()
     }
 }
 
+void APMPlayerController::OpenUserInterface(EUInterfaceType InterfaceType, TSubclassOf<UUserWidget> WidgetClass)
+{
+    if (ActiveInterfaceType == InterfaceType && InterfaceType != EUInterfaceType::EUIT_None)
+    {
+        // CloseAllInterfaces();
+        return;
+    }
+
+    UUserWidget* Widget = nullptr;
+
+    if (UUserWidget** Found = InterfaceWidgets.Find(InterfaceType))
+    {
+        Widget = *Found;
+    }
+    else if (WidgetClass)
+    {
+        Widget = CreateWidget<UUserWidget>(this, WidgetClass);
+
+        if (Widget)
+        {
+            InterfaceWidgets.Add(InterfaceType, Widget);
+        }
+    }
+
+    if (!Widget)
+    {
+        return;
+    }
+
+    Widget->SetVisibility(ESlateVisibility::Visible);
+    Widget->AddToViewport(1000);
+
+    bIsInUI = true;
+
+    if (InterfaceType == EUInterfaceType::EUIT_HUD)
+    {
+        HUDWidget = Cast<UPMHUDWidget>(Widget);
+    }
+
+    if (InterfaceType == EUInterfaceType::EUIT_Menu || InterfaceType == EUInterfaceType::EUIT_GameOver)
+    {
+        MenuWidget = Cast<UPMMainMenuWidget>(Widget);
+        GameOverWidget = Cast<UPMGameOverWidget>(Widget);
+
+        FInputModeUIOnly InputMode;
+        InputMode.SetWidgetToFocus(Widget->TakeWidget());
+        InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+        SetInputMode(InputMode);
+
+        bShowMouseCursor = true;
+    }
+    else
+    {
+        SetInputMode(FInputModeGameOnly());
+        bShowMouseCursor = false;
+    }
+
+    ActiveInterfaceType = InterfaceType;
+}
+
+void APMPlayerController::CloseAllInterfaces()
+{
+    for (auto& Pair : InterfaceWidgets)
+    {
+        if (Pair.Value)
+        {
+            Pair.Value->SetVisibility(ESlateVisibility::Collapsed);
+        }
+    }
+
+    bIsInUI = false;
+
+    SetInputMode(FInputModeGameOnly());
+    bShowMouseCursor = false;
+    ActiveInterfaceType = EUInterfaceType::EUIT_None;
+}
+
 void APMPlayerController::GameOver()
 {
-    if (!GameOverWidgetClass)
-    {
-        return;
-    }
 
-    UUserWidget* GameOverWidget = CreateWidget<UUserWidget>(this, GameOverWidgetClass);
-
-    if (!GameOverWidget)
-    {
-        return;
-    }
-
-    FInputModeUIOnly InputMode;
-
-    bShowMouseCursor = true;
-
-    SetInputMode(InputMode);
-
-    GameOverWidget->AddToViewport(100);
 }
 
 void APMPlayerController::MoveForward(float Value)
@@ -363,32 +423,32 @@ void APMPlayerController::UIManagement(APawn* PossessedPawn)
 
     CurrentLevel.RemoveFromStart(GetWorld()->StreamingLevelsPrefix);
 
-    UUserWidget* NewWidget;
-
     if (CurrentLevel == TEXT("L_MainMenu"))
     {
-        if (!MenuWidgetClass)
-        {
-            UE_LOG(LogTemp, Error, TEXT("APMPlayerController::UIManagement() MenuWidgetClass is null."));
-            return;
-        }
-
-        NewWidget = CreateWidget<UUserWidget>(this, MenuWidgetClass);
-
-        NewWidget->AddToViewport(99);
+        OpenUserInterface(EUInterfaceType::EUIT_Menu, MenuWidgetClass);
     }
     else if (CurrentLevel == TEXT("L_DebugRoom"))
     {
-        if (!HUDWidgetClass)
+        // if (!HUDWidgetClass)
+        // {
+        //     UE_LOG(LogTemp, Error, TEXT("APMPlayerController::UIManagement() MenuWidgetClass is null."));
+        //     return;
+        // }
+
+        // UPMHUDWidget* HUDWidget = CreateWidget<UPMHUDWidget>(this, HUDWidgetClass);
+
+        // HUDWidget->InitializeVariables(PossessedPawn);
+
+        // HUDWidget->AddToViewport(99);
+
+        OpenUserInterface(EUInterfaceType::EUIT_HUD, HUDWidgetClass);
+
+        if (!HUDWidget)
         {
-            UE_LOG(LogTemp, Error, TEXT("APMPlayerController::UIManagement() MenuWidgetClass is null."));
+            UE_LOG(LogTemp, Error, TEXT("APMPlayerController::UIManagement() HUDWidget is null."));
             return;
         }
-
-        UPMHUDWidget* HUDWidget = CreateWidget<UPMHUDWidget>(this, HUDWidgetClass);
-
+        
         HUDWidget->InitializeVariables(PossessedPawn);
-
-        HUDWidget->AddToViewport(99);
     }
 }
