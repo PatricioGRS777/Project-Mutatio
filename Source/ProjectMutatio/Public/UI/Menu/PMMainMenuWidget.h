@@ -51,7 +51,7 @@ public:
 	class UOverlay* ToFullScreenOverlay;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (BindWidget), Category = "Images")
-	class UImage* TitleLogoImage;
+	class UTextBlock* TitleText;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, meta = (BindWidget), Category = "Images")
 	class UImage* ToFullScreenImage;
