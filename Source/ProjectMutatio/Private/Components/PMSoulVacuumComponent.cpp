@@ -93,7 +93,7 @@ void UPMSoulVacuumComponent::UpdateSoulVacuum(float DeltaTime)
 		UpdateAimRotation(DeltaTime);
 	}
 
-	if (PlayerController->bVacuuming)
+	if (PlayerController->bIsAiming && PlayerController->bVacuuming)
 	{
 		UpdateVacuumTarget(DeltaTime);
 	}
@@ -105,7 +105,6 @@ void UPMSoulVacuumComponent::UpdateSoulVacuum(float DeltaTime)
 	if (!ShiftingCharacter)
 	{
 		UE_LOG(LogTemp, Error, TEXT("UPMSoulVacuumComponent::UpdateSoulVacuum() ShiftingCharacter is null."));
-		return;
 	}
 
 	if (!bHasOriginalTransform)
@@ -262,7 +261,7 @@ void UPMSoulVacuumComponent::UpdateVacuumTarget(float DeltaTime)
 
 	PlayerCharacter->EmitAINoise(1.0f, 800.0f, FName("Vacuum"));
 
-	const FVector StartLocation = PlayerCharacter->GetMesh()->GetSocketLocation(TEXT("spine_03"));
+	const FVector StartLocation = PlayerCharacter->GetMesh()->GetSocketLocation(TEXT("v_ik_end"));
 
 	const FVector EndLocation = StartLocation + (PlayerCharacter->GetActorForwardVector() * VacuumRange);
 
@@ -287,15 +286,15 @@ void UPMSoulVacuumComponent::UpdateVacuumTarget(float DeltaTime)
 		return;
 	}
 
-	// DrawDebugCylinder(
-	// 	GetWorld(),
-	// 	StartLocation,
-	// 	EndLocation,
-	// 	32.0f,
-	// 	32.0f,
-	// 	FColor::Green,
-	// 	false,
-	// 	2.0f);
+	DrawDebugCylinder(
+		GetWorld(),
+		StartLocation,
+		EndLocation,
+		64.0f,
+		64.0f,
+		FColor::Green,
+		false,
+		2.0f);
 
 	APMShapeShiftingCharacter* DetectedCharacter = Cast<APMShapeShiftingCharacter>(HitResult.Actor);
 

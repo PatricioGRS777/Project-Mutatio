@@ -421,15 +421,18 @@ void APMPlayerController::VacuumOn()
 
     bVacuuming = true;
 
-    if (GetWorld())
+    if (bIsAiming && bVacuuming)
     {
-        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        if (GetWorld())
         {
-            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
-
-            if (AudioSubsystem)
+            if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
             {
-                AudioSubsystem->PlaySFX(AudioSubsystem->VacuumSound, 1.0f);
+                UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+                if (AudioSubsystem)
+                {
+                    AudioSubsystem->PlaySFX(AudioSubsystem->VacuumSound, 1.0f);
+                }
             }
         }
     }
@@ -441,15 +444,18 @@ void APMPlayerController::VacuumOff()
     
     bVacuuming = false;
 
-    if (GetWorld())
+    if (!bIsAiming || !bVacuuming)
     {
-        if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
+        if (GetWorld())
         {
-            UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
-
-            if (AudioSubsystem)
+            if (UGameInstance* GameInstance = GetWorld()->GetGameInstance())
             {
-                AudioSubsystem->StopSFX(AudioSubsystem->VacuumSound);
+                UPMAudioSubsystem* AudioSubsystem = GameInstance->GetSubsystem<UPMAudioSubsystem>();
+
+                if (AudioSubsystem)
+                {
+                    AudioSubsystem->StopSFX(AudioSubsystem->VacuumSound);
+                }
             }
         }
     }
