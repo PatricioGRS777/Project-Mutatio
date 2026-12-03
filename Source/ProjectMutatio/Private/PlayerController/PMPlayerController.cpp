@@ -19,7 +19,7 @@ APMPlayerController::APMPlayerController()
     UE_LOG(LogTemp, Warning, TEXT("APMPlayerController::APMPlayerController() PlayerController initialized successfully."));
 
     static ConstructorHelpers::FClassFinder<UUserWidget>
-        MenuWidgetAsset(TEXT("/Game/UI/Menu/WBP_MainMenu"));
+        MenuWidgetAsset(TEXT("/Game/UI/Main_Menu/WBP_MainMenu"));
 
     if (!MenuWidgetAsset.Succeeded())
     {
@@ -148,9 +148,10 @@ void APMPlayerController::InitializeVariables()
 
 void APMPlayerController::OpenUserInterface(EUInterfaceType InterfaceType, TSubclassOf<UUserWidget> WidgetClass)
 {
-    if (ActiveInterfaceType == InterfaceType && InterfaceType != EUInterfaceType::EUIT_None)
+ if (InterfaceType == EUInterfaceType::EUIT_None)
     {
-        // CloseAllInterfaces();
+        UE_LOG(LogTemp, Warning,
+            TEXT("OpenUserInterface: Invalid InterfaceType."));
         return;
     }
 
@@ -160,39 +161,51 @@ void APMPlayerController::OpenUserInterface(EUInterfaceType InterfaceType, TSubc
     {
         Widget = *Found;
     }
-    else if (WidgetClass)
+    else
     {
+        if (!WidgetClass)
+        {
+            UE_LOG(LogTemp, Error,
+                TEXT("OpenUserInterface: WidgetClass is null."));
+            return;
+        }
+
         Widget = CreateWidget<UUserWidget>(this, WidgetClass);
 
-        if (Widget)
+        if (!Widget)
         {
-            InterfaceWidgets.Add(InterfaceType, Widget);
+            UE_LOG(LogTemp, Error,
+                TEXT("OpenUserInterface: Failed to create Widget."));
+            return;
         }
+
+        InterfaceWidgets.Add(InterfaceType, Widget);
     }
 
-    if (!Widget)
+    CloseAllInterfaces();
+
+    if (!Widget->IsInViewport())
     {
-        return;
+        Widget->AddToViewport(1000);
     }
 
     Widget->SetVisibility(ESlateVisibility::Visible);
-    Widget->AddToViewport(1000);
 
+    ActiveInterfaceType = InterfaceType;
     bIsInUI = true;
 
-    if (InterfaceType == EUInterfaceType::EUIT_HUD)
+    if (InterfaceType == EUInterfaceType::EUIT_Menu ||
+        InterfaceType == EUInterfaceType::EUIT_GameOver ||
+        InterfaceType == EUInterfaceType::EUIT_HowToPlay ||
+        InterfaceType == EUInterfaceType::EUIT_Credits)
     {
-        HUDWidget = Cast<UPMHUDWidget>(Widget);
-    }
-
-    if (InterfaceType == EUInterfaceType::EUIT_Menu || InterfaceType == EUInterfaceType::EUIT_GameOver)
-    {
-        MenuWidget = Cast<UPMMainMenuWidget>(Widget);
-        GameOverWidget = Cast<UPMGameOverWidget>(Widget);
-
         FInputModeUIOnly InputMode;
+
         InputMode.SetWidgetToFocus(Widget->TakeWidget());
-        InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+        InputMode.SetLockMouseToViewportBehavior(
+            EMouseLockMode::DoNotLock
+        );
+
         SetInputMode(InputMode);
 
         bShowMouseCursor = true;
@@ -200,27 +213,45 @@ void APMPlayerController::OpenUserInterface(EUInterfaceType InterfaceType, TSubc
     else
     {
         SetInputMode(FInputModeGameOnly());
+
         bShowMouseCursor = false;
     }
 
-    ActiveInterfaceType = InterfaceType;
+    if (InterfaceType == EUInterfaceType::EUIT_HUD)
+    {
+        HUDWidget = Cast<UPMHUDWidget>(Widget);
+    }
+    else if (InterfaceType == EUInterfaceType::EUIT_Menu)
+    {
+        MenuWidget = Cast<UPMMainMenuWidget>(Widget);
+    }
+    else if (InterfaceType == EUInterfaceType::EUIT_GameOver)
+    {
+        GameOverWidget = Cast<UPMGameOverWidget>(Widget);
+    }
 }
 
 void APMPlayerController::CloseAllInterfaces()
 {
     for (auto& Pair : InterfaceWidgets)
     {
-        if (Pair.Value)
+        UUserWidget* Widget = Pair.Value;
+
+        if (!IsValid(Widget))
         {
-            Pair.Value->SetVisibility(ESlateVisibility::Collapsed);
+            continue;
         }
+
+        Widget->SetVisibility(ESlateVisibility::Collapsed);
     }
 
     bIsInUI = false;
 
-    SetInputMode(FInputModeGameOnly());
-    bShowMouseCursor = false;
     ActiveInterfaceType = EUInterfaceType::EUIT_None;
+
+    SetInputMode(FInputModeGameOnly());
+
+    bShowMouseCursor = false;
 }
 
 void APMPlayerController::GameOver()
