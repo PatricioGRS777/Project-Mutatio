@@ -1,7 +1,8 @@
 
 #pragma once
 
-#include "Data/PMUserInterfaceTypes.h"
+#include "CoreMinimal.h"
+#include "PMUserInterfaceTypes.generated.h"
 
 UENUM(BlueprintType)
 enum class EUInterfaceType : uint8

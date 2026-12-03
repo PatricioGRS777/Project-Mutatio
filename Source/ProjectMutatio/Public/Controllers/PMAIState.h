@@ -1,7 +1,9 @@
 
 
 #pragma once
-#include "Controllers/PMAIState.h"
+
+#include "CoreMinimal.h"
+#include "PMAIState.generated.h"
 
 UENUM(BlueprintType)
 enum class EAIState : uint8
