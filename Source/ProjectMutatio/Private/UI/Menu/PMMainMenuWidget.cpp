@@ -20,8 +20,8 @@ void UPMMainMenuWidget::NativeConstruct()
     if (!MenuCanvasPanel || !TitleSizeBox || !MenuVerticalBox ||
         !NewGameButton || !HowToPlayButton || !CreditsButton ||
         !NewGameText || !HowToPlayText || !CreditsText ||
-        !ToFullscreenText || !TitleText || !ToFullScreenImage ||
-        !NewGameText || !HowToPlayText || !CreditsText)
+        !TitleText ||  !NewGameText || !HowToPlayText || 
+        !CreditsText)
     {
         UE_LOG(LogTemp, Error, TEXT("UPMMainMenuWidget::NativeConstruct() The components are not valid. Make sure to add the components inside the widget."));
         return;
@@ -33,7 +33,12 @@ void UPMMainMenuWidget::NativeConstruct()
 
     SetButtonTextures(NewGameButton, NewGameNormalTexture, NewGameHoveredTexture, NewGameHoveredTexture);
 
-    TitleText->SetText(FText::FromString(TEXT("Project T.N.K")))
+    SetButtonTextures(HowToPlayButton, HowToPlayNormalTexture, HowToPlayHoveredTexture, HowToPlayHoveredTexture);
+
+    SetButtonTextures(CreditsButton, CreditsNormalTexture, CreditsHoveredTexture, CreditsHoveredTexture);
+
+
+    TitleText->SetText(FText::FromString(TEXT("Project T.N.K")));
     NewGameText->SetText(FText::FromString(TEXT("New Game")));
     HowToPlayText->SetText(FText::FromString(TEXT("How to Play")));
     CreditsText->SetText(FText::FromString(TEXT("Credits")));
