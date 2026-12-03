@@ -1,7 +1,8 @@
 
 #pragma once
 
-#include "PMDoorRequeriment.h"
+#include "CoreMinimal.h"
+#include "PMDoorRequeriment.generated.h"
 
 UENUM(BlueprintType)
 enum class EDoorRequerimentType : uint8

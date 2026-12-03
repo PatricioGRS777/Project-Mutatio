@@ -2,7 +2,8 @@
 
 #pragma once
 
-#include "Data/PMGameState.h"
+#include "CoreMinimal.h"
+#include "PMGameState.generated.h"
 
 UENUM(BlueprintType)
 enum class EGameState : uint8

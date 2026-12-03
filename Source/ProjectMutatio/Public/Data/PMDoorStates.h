@@ -1,7 +1,8 @@
 
 #pragma once
 
-# include "Data/PMDoorStates.h"
+#include "CoreMinimal.h"
+# include "PMDoorStates.generated.h"
 
 UENUM(BlueprintType)
 enum class EDoorStates : uint8
