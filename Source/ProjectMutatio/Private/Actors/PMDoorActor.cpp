@@ -3,6 +3,8 @@
 #include "Components/StaticMeshComponent.h"
 #include "Core/PMGameInstance.h"
 #include "Systems/PMAudioSubsystem.h"
+#include "ConstructorHelpers.h"
+#include "TimerManager.h"
 
 APMDoorActor::APMDoorActor()
 {

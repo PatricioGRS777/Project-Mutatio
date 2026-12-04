@@ -3,8 +3,11 @@
 
 #include "PMGuardCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "AIController.h"
+#include "ConstructorHelpers.h"
+#include "TimerManager.h"
 
 APMGuardCharacter::APMGuardCharacter()
 {

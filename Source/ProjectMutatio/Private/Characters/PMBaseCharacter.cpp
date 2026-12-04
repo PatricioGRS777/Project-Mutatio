@@ -3,7 +3,9 @@
 
 #include "PMBaseCharacter.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Components/PMHealthComponent.h"
+#include "ConstructorHelpers.h"
 
 // Sets default values
 APMBaseCharacter::APMBaseCharacter()
