@@ -2,7 +2,7 @@
 
 ## About
 
-A video game where you make a shift.
+An action/stealth video game with an overhead view where you must avoid being seen and hunt monsters.
 
 Development Status: Production
 
@@ -28,3 +28,10 @@ To work with the project, the following software is required:
 - Microsoft Visual Studio Code
 - Git
 - Git LFS
+
+## Developed By
+
+- Director: Paleolith
+- Programmer: Paleolith
+- Art: Mathraw and Mauii
+- Audio Composer: Vlad Lakusta
