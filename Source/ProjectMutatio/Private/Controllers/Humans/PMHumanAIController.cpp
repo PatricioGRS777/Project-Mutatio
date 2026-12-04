@@ -12,6 +12,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Core/PMGameInstance.h"
 #include "Systems/PMAudioSubsystem.h"
+#include "TimerManager.h"
 
 APMHumanAIController::APMHumanAIController()
 {

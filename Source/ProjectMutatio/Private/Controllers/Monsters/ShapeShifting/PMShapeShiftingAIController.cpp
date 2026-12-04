@@ -6,6 +6,7 @@
 #include "Characters/Monsters/ShapeShifting/PMShapeShiftingCharacter.h"
 #include "Characters/Humans/PlayerCharacter/PMPlayerCharacter.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "TimerManager.h"
 
 APMShapeShiftingAIController::APMShapeShiftingAIController()
 {

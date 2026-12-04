@@ -21,6 +21,18 @@ public:
 
 	virtual void NativeInitializeAnimation() override;
 
+	virtual void NativeBeginPlay() override;
+
 	virtual void NativeUpdateAnimation(float DeltaSeconds) override;
+
+	virtual void InitializeVariables() override;
+
+	virtual void UpdateAnimationProperties() override;
+
+	virtual bool IsMoving() override;
+
+	virtual bool IsFalling() override;
+
+	virtual bool IsAiming() override;
 
 };

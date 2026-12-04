@@ -2,7 +2,10 @@
 
 
 #include "PMShapeShiftingCharacter.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "AIController.h"
+#include "ConstructorHelpers.h"
+#include "TimerManager.h"
 
 APMShapeShiftingCharacter::APMShapeShiftingCharacter()
 {
